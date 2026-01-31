@@ -1,0 +1,467 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Retro Pixel Design System - Mac OS 9 meets Cats with Jobs */
+
+@layer base {
+  :root {
+    /* Cream/Beige base from Cats with Jobs */
+    --background: 45 30% 85%;
+    --foreground: 0 0% 0%;
+
+    /* Mac OS Classic window colors */
+    --card: 0 0% 90%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 95%;
+    --popover-foreground: 0 0% 0%;
+
+    /* Primary - Classic Mac blue highlight */
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light gray toolbar */
+    --secondary: 0 0% 80%;
+    --secondary-foreground: 0 0% 0%;
+
+    /* Muted - Subtle grays */
+    --muted: 0 0% 85%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent - Pink/Purple pixel accent from Cats */
+    --accent: 300 60% 75%;
+    --accent-foreground: 0 0% 0%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders - Thick black Mac style */
+    --border: 0 0% 0%;
+    --input: 0 0% 75%;
+    --ring: 0 0% 0%;
+
+    --radius: 0px;
+
+    /* Terminal colors */
+    --terminal-bg: 120 30% 8%;
+    --terminal-text: 120 100% 70%;
+    --terminal-prompt: 45 100% 60%;
+    --terminal-cursor: 120 100% 50%;
+
+    /* Window chrome */
+    --window-chrome: 0 0% 75%;
+    --window-title: 0 0% 90%;
+    --window-border: 0 0% 0%;
+
+    /* Pixel shadow */
+    --shadow-pixel: 4px 4px 0px hsl(0 0% 0%);
+    --shadow-pixel-sm: 2px 2px 0px hsl(0 0% 0%);
+    --shadow-pixel-inset: inset 2px 2px 0px hsl(0 0% 60%), inset -2px -2px 0px hsl(0 0% 40%);
+
+    /* Sidebar - keep defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 120 100% 70%;
+    --card: 0 0% 15%;
+    --card-foreground: 120 100% 70%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 120 100% 70%;
+    --primary: 120 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 120 100% 70%;
+    --muted: 0 0% 25%;
+    --muted-foreground: 120 50% 50%;
+    --accent: 300 60% 60%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 100% 30%;
+    --input: 0 0% 20%;
+    --ring: 120 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'VT323', monospace;
+    image-rendering: pixelated;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Pixel-perfect rendering */
+  img {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
+
+@layer components {
+  /* Mac OS Classic Window */
+  .window {
+    @apply border-[3px] border-foreground bg-card;
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .window-titlebar {
+    @apply flex items-center justify-between px-2 py-1 border-b-[3px] border-foreground;
+    background: linear-gradient(180deg, hsl(var(--window-title)) 0%, hsl(var(--window-chrome)) 100%);
+  }
+
+  .window-buttons {
+    @apply flex gap-1;
+  }
+
+  .window-button {
+    @apply w-3 h-3 border-2 border-foreground;
+  }
+
+  .window-button-close {
+    @apply bg-foreground;
+  }
+
+  .window-button-minimize {
+    @apply bg-secondary;
+  }
+
+  .window-button-maximize {
+    @apply bg-secondary;
+  }
+
+  .window-title {
+    @apply text-sm font-bold tracking-wide uppercase;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+  }
+
+  .window-content {
+    @apply p-4;
+  }
+
+  /* Pixel Button */
+  .pixel-button {
+    @apply px-4 py-2 border-[3px] border-foreground bg-secondary text-foreground uppercase tracking-wider;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    box-shadow: var(--shadow-pixel-sm);
+    transition: all 0.1s;
+  }
+
+  .pixel-button:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px hsl(0 0% 0%);
+  }
+
+  .pixel-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  /* Terminal styling */
+  .terminal {
+    @apply border-[3px] border-foreground font-mono;
+    background: hsl(var(--terminal-bg));
+    color: hsl(var(--terminal-text));
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .terminal-output {
+    @apply overflow-y-auto p-4;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--terminal-text)) hsl(var(--terminal-bg));
+  }
+
+  .terminal-prompt {
+    color: hsl(var(--terminal-prompt));
+  }
+
+  .terminal-cursor {
+    @apply inline-block w-2 h-4 ml-1;
+    background: hsl(var(--terminal-cursor));
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  /* Pixel link */
+  .pixel-link {
+    @apply inline-flex items-center gap-2 px-4 py-3 border-[3px] border-foreground bg-card uppercase;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    box-shadow: var(--shadow-pixel-sm);
+    transition: all 0.1s;
+  }
+
+  .pixel-link:hover {
+    @apply bg-accent;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px hsl(0 0% 0%);
+  }
+
+  /* Pixel icon */
+  .pixel-icon {
+    @apply w-12 h-12 border-2 border-foreground p-2;
+    image-rendering: pixelated;
+  }
+
+  /* Section divider */
+  .pixel-divider {
+    @apply w-full h-[3px] bg-foreground my-8;
+  }
+
+  /* Marquee text */
+  .marquee {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+
+  .marquee-content {
+    @apply inline-block;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Heading styles */
+  .pixel-heading {
+    font-family: 'Press Start 2P', cursive;
+    @apply uppercase tracking-wider;
+  }
+
+  .pixel-heading-lg {
+    font-size: 24px;
+    line-height: 1.5;
+  }
+
+  .pixel-heading-md {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .pixel-heading-sm {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  /* Body text */
+  .pixel-text {
+    font-family: 'VT323', monospace;
+    @apply text-xl leading-relaxed;
+  }
+
+  .pixel-text-sm {
+    font-family: 'VT323', monospace;
+    @apply text-lg;
+  }
+
+  /* Taskbar at bottom */
+  .taskbar {
+    @apply fixed bottom-0 left-0 right-0 h-10 border-t-[3px] border-foreground bg-secondary flex items-center justify-between px-4;
+    z-index: 100;
+  }
+
+  /* Start Button - XP Style */
+  .start-button {
+    @apply flex items-center gap-2 px-3 py-1 border-[2px] border-foreground uppercase;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    background: linear-gradient(180deg, hsl(120 60% 45%) 0%, hsl(120 60% 35%) 50%, hsl(120 60% 25%) 100%);
+    color: white;
+    text-shadow: 1px 1px 0 hsl(0 0% 0% / 0.5);
+    box-shadow: 
+      inset 1px 1px 0 hsl(120 60% 60%),
+      inset -1px -1px 0 hsl(120 60% 20%),
+      2px 2px 0 hsl(0 0% 0%);
+    transition: all 0.1s;
+  }
+
+  .start-button:hover {
+    background: linear-gradient(180deg, hsl(120 60% 50%) 0%, hsl(120 60% 40%) 50%, hsl(120 60% 30%) 100%);
+  }
+
+  .start-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 
+      inset 1px 1px 0 hsl(120 60% 20%),
+      inset -1px -1px 0 hsl(120 60% 60%),
+      1px 1px 0 hsl(0 0% 0%);
+  }
+
+  /* Start Menu - XP Style */
+  .start-menu {
+    @apply fixed bottom-10 left-0 border-[3px] border-foreground;
+    width: 280px;
+    z-index: 200;
+    background: linear-gradient(180deg, hsl(210 70% 45%) 0%, hsl(210 70% 35%) 100%);
+    box-shadow: 4px 4px 0 hsl(0 0% 0%);
+    animation: slideUp 0.15s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .start-menu-header {
+    @apply flex items-center gap-3 p-3 border-b-[2px] border-foreground/30;
+    background: linear-gradient(180deg, hsl(210 70% 50%) 0%, hsl(210 70% 40%) 100%);
+    color: white;
+  }
+
+  .start-menu-items {
+    @apply py-2 bg-card;
+  }
+
+  .start-menu-item {
+    @apply flex items-center gap-3 w-full px-4 py-2 text-left transition-colors;
+    color: hsl(var(--foreground));
+  }
+
+  .start-menu-item:hover {
+    @apply bg-accent/40;
+  }
+
+  .start-menu-footer {
+    @apply py-2 border-t-[2px] border-foreground/30 bg-secondary;
+  }
+
+  /* Desktop icons */
+  .desktop-icon {
+    @apply flex flex-col items-center gap-1 p-2 cursor-pointer;
+    transition: all 0.1s;
+  }
+
+  .desktop-icon:hover {
+    @apply bg-accent/20;
+  }
+
+  .desktop-icon-img {
+    @apply w-16 h-16;
+    image-rendering: pixelated;
+  }
+
+  .desktop-icon-label {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+    @apply text-center uppercase max-w-[70px] leading-tight;
+    text-shadow: 1px 1px 0 hsl(var(--background));
+  }
+
+  /* XP-style icons */
+  .xp-icon-container {
+    @apply p-1 rounded-sm;
+  }
+
+  .xp-icon {
+    @apply w-12 h-12 border-2 rounded-md flex items-center justify-center;
+    box-shadow: 
+      inset 2px 2px 0 rgba(255,255,255,0.4),
+      inset -2px -2px 0 rgba(0,0,0,0.2),
+      2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .xp-icon-inner {
+    @apply text-white drop-shadow-md;
+    filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.3));
+  }
+
+  /* Desktop layout */
+  .desktop-container {
+    @apply relative w-full bg-background;
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: 2.5rem; /* Space for taskbar */
+    overflow: hidden;
+  }
+
+  .desktop-icons {
+    @apply absolute left-4 top-4 flex flex-col gap-4;
+    z-index: 5;
+  }
+
+  .desktop-center {
+    @apply absolute flex flex-col items-center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  /* Overlay window enhancements */
+  .window-overlay {
+    @apply animate-in fade-in-0 zoom-in-95;
+    animation-duration: 150ms;
+  }
+
+  .window-inner-content .window {
+    @apply border-0 shadow-none;
+    box-shadow: none;
+  }
+
+  .window-inner-content .window-titlebar {
+    @apply hidden;
+  }
+
+  .window-inner-content .window-content {
+    @apply p-0;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .desktop-icons {
+      @apply flex-row left-1/2 top-4 -translate-x-1/2 gap-2;
+    }
+
+    .desktop-icon {
+      @apply p-1;
+    }
+
+    .desktop-icon > div:first-child {
+      @apply w-12 h-12;
+    }
+
+    .desktop-icon > div:first-child span {
+      font-size: 1.5rem;
+    }
+
+    .desktop-center {
+      @apply top-[55%];
+    }
+
+    .window-overlay {
+      min-width: 90vw !important;
+      max-height: 70vh !important;
+    }
+  }
+}
