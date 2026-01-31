@@ -1,7 +1,7 @@
 import { Mail, Github, MapPin, Phone } from "lucide-react";
 
 const socials = [
-  { icon: Mail, label: "Email", value: "Vansh1379@gmail.com", href: "mailto:Vansh1379@gmail.com" },
+  { icon: Mail, label: "Email", value: "Vansh1379@gmail.com", href: "mailto:Anuraghr02@gmail.com" },
   { icon: Github, label: "GitHub", value: "github.com/Vansh1379", href: "https://github.com/Vansh1379" },
   { icon: Phone, label: "Phone", value: "+91 70156 69928", href: "tel:+917015669928" },
   { icon: MapPin, label: "Location", value: "Karnal, Haryana, India", href: "#" },
